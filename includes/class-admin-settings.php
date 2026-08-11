@@ -62,6 +62,28 @@ class Admin_Settings {
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( WPHP_PLUGIN_FILE ), array( $this, 'add_plugin_action_links' ) );
+		add_filter( 'plugin_row_meta', array( $this, 'add_plugin_row_meta' ), 10, 2 );
+	}
+
+	/**
+	 * 添加插件列表页的额外链接
+	 *
+	 * @param array  $plugin_meta 现有的元数据链接数组
+	 * @param string $plugin_file 插件文件路径
+	 * @return array
+	 */
+	public function add_plugin_row_meta( array $plugin_meta, string $plugin_file ): array {
+		if ( plugin_basename( WPHP_PLUGIN_FILE ) === $plugin_file ) {
+			$details_link = sprintf(
+				'<a href="%s" class="thickbox open-plugin-details-modal" aria-label="%s" data-title="%s">%s</a>',
+				esc_url( network_admin_url( 'plugin-install.php?tab=plugin-information&plugin=wp-hash-permalink&TB_iframe=true&width=772&height=935' ) ),
+				esc_attr__( 'More information about WP Hash Permalink', 'wp-hash-permalink' ),
+				esc_attr__( 'WP Hash Permalink', 'wp-hash-permalink' ),
+				esc_html__( 'View details', 'wp-hash-permalink' )
+			);
+			$plugin_meta[] = $details_link;
+		}
+		return $plugin_meta;
 	}
 
 	/**

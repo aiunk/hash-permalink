@@ -190,3 +190,12 @@ msgstr "设置"
 #: includes/class-admin-settings.php
 msgid "Pro: Batch convert existing posts + auto 301 redirects to protect your SEO."
 msgstr "专业版：一键批量转换历史文章 + 自动 301 重定向，保护您的 SEO 权重。"
+
+#. Author of the plugin
+#: wp-hash-permalink.php
+msgid "aiunk"
+msgstr "aiunk"
+
+#: includes/class-admin-settings.php
+msgid "View details"
+msgstr "查看详情"

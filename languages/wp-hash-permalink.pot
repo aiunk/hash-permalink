@@ -155,3 +155,11 @@ msgstr ""
 #: includes/class-hash-generator.php
 msgid "Failed to generate a unique hash after %d attempts."
 msgstr ""
+
+#: wp-hash-permalink.php
+msgid "Automatically generate random hash-based short permalinks for new posts."
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "Settings"
+msgstr ""

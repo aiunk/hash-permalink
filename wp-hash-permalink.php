@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:       WP Hash Permalink – Random Short URL
+ * Plugin Name:       WP Hash Permalink
  * Plugin URI:        https://wordpress.org/plugins/wp-hash-permalink/
- * Description:       Automatically generate random hash-based short permalinks for new posts. 自动为新文章生成随机哈希短链接，提升 URL 安全性与美观度。
+ * Description:       Automatically generate random hash-based short permalinks for new posts.
  * Version:           1.0.0
  * Requires at least: 6.0
  * Requires PHP:      8.0

@@ -61,6 +61,20 @@ class Admin_Settings {
 		add_action( 'admin_menu', array( $this, 'add_settings_page' ) );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( WPHP_PLUGIN_FILE ), array( $this, 'add_plugin_action_links' ) );
+	}
+
+	/**
+	 * 在插件列表中添加"设置"链接
+	 *
+	 * @param array<string, string> $links 已有的插件操作链接数组
+	 * @return array<string, string> 修改后的链接数组
+	 */
+	public function add_plugin_action_links( array $links ): array {
+		$settings_url  = admin_url( 'options-general.php?page=' . self::PAGE_SLUG );
+		$settings_link = sprintf( '<a href="%s">%s</a>', esc_url( $settings_url ), esc_html__( 'Settings', 'wp-hash-permalink' ) );
+		array_unshift( $links, $settings_link );
+		return $links;
 	}
 
 	/**

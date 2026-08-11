@@ -21,7 +21,7 @@ msgstr "WP Hash Permalink 设置"
 
 #: includes/class-admin-settings.php
 msgid "WP Hash Permalink"
-msgstr "WP Hash Permalink"
+msgstr "随机短链接"
 
 #: includes/class-admin-settings.php
 msgid "Hash Generation Settings"
@@ -178,3 +178,11 @@ msgstr "这是新文章 URL 的预览效果。实际的哈希值将随机生成�
 #: includes/class-hash-generator.php
 msgid "Failed to generate a unique hash after %d attempts."
 msgstr "尝试 %d 次后仍无法生成唯一的哈希值。"
+
+#: wp-hash-permalink.php
+msgid "Automatically generate random hash-based short permalinks for new posts."
+msgstr "自动为新文章生成随机哈希短链接，提升 URL 安全性与美观度。"
+
+#: includes/class-admin-settings.php
+msgid "Settings"
+msgstr "设置"

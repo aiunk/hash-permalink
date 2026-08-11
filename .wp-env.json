@@ -1,6 +1,7 @@
 {
     "core": null,
     "plugins": [
-        "."
+        ".",
+        "../wp-hash-permalink-pro"
     ]
 }

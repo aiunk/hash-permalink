@@ -186,3 +186,7 @@ msgstr "自动为新文章生成随机哈希短链接，提升 URL 安全性与�
 #: includes/class-admin-settings.php
 msgid "Settings"
 msgstr "设置"
+
+#: includes/class-admin-settings.php
+msgid "Pro: Batch convert existing posts + auto 301 redirects to protect your SEO."
+msgstr "专业版：一键批量转换历史文章 + 自动 301 重定向，保护您的 SEO 权重。"

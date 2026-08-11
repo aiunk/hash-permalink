@@ -282,6 +282,15 @@ class Admin_Settings {
 		}
 		echo '</fieldset>';
 		echo '<p class="description">' . esc_html__( 'Select which post types should use hash permalinks.', 'wp-hash-permalink' ) . '</p>';
+
+		// Pro 版功能提示（Pro 激活后可通过 filter 隐藏）
+		$show_cpt_hint = apply_filters( 'wphp_show_cpt_pro_hint', true );
+		if ( $show_cpt_hint ) {
+			printf(
+				'<p class="description" style="margin-top:8px;color:#ff9800;"><span class="dashicons dashicons-star-filled" style="font-size:14px;width:14px;height:14px;vertical-align:middle;margin-right:2px;"></span>%s</p>',
+				esc_html__( 'Pro: Batch convert existing posts + auto 301 redirects to protect your SEO.', 'wp-hash-permalink' )
+			);
+		}
 	}
 
 	/**
@@ -414,6 +423,14 @@ class Admin_Settings {
 			<?php
 			// ── 哈希预览区块 ──
 			$this->render_preview_section();
+
+			/**
+			 * Pro 扩展注入点
+			 *
+			 * 专业版插件通过此钩子在设置页面底部注入
+			 * License 选项卡、批量转换界面、重定向统计等。
+			 */
+			do_action( 'wphp_after_settings_form' );
 			?>
 		</div>
 		<?php
@@ -527,7 +544,18 @@ class Admin_Settings {
 					</ul>
 				</div>
 				<div class="wphp-pro-banner__action">
-					<a href="https://wordpress.org/plugins/wp-hash-permalink/" class="button button-primary button-hero" target="_blank" rel="noopener noreferrer">
+					<?php
+					$upgrade_url = 'https://plugins.aiunk.com/?utm_source=wp-admin&utm_medium=pro-banner&utm_campaign=wphp-upgrade#pricing';
+					/**
+					 * 过滤 Pro 升级链接
+					 *
+					 * Pro 版可通过此 filter 修改或追加参数。
+					 *
+					 * @param string $upgrade_url 默认升级链接
+					 */
+					$upgrade_url = apply_filters( 'wphp_pro_upgrade_url', $upgrade_url );
+					?>
+					<a href="<?php echo esc_url( $upgrade_url ); ?>" class="button button-primary button-hero" target="_blank" rel="noopener noreferrer">
 						<?php esc_html_e( 'Upgrade to Pro →', 'wp-hash-permalink' ); ?>
 					</a>
 					<p class="wphp-pro-banner__guarantee">

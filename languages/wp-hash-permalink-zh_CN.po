@@ -1,0 +1,180 @@
+# Chinese (Simplified) translation for WP Hash Permalink
+# Copyright (C) 2024 WP Hash Permalink Team
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: WP Hash Permalink 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/plugins/wp-hash-permalink/\n"
+"POT-Creation-Date: 2024-01-01T00:00:00+00:00\n"
+"PO-Revision-Date: 2024-01-01T00:00:00+00:00\n"
+"Last-Translator: WP Hash Permalink Team\n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: includes/class-admin-settings.php
+msgid "WP Hash Permalink Settings"
+msgstr "WP Hash Permalink 设置"
+
+#: includes/class-admin-settings.php
+msgid "WP Hash Permalink"
+msgstr "WP Hash Permalink"
+
+#: includes/class-admin-settings.php
+msgid "Hash Generation Settings"
+msgstr "哈希生成设置"
+
+#: includes/class-admin-settings.php
+msgid "Configure how hash permalinks are generated for new posts. Existing post URLs will never be modified."
+msgstr "配置新文章的哈希固定链接生成方式。已有文章的 URL 不会被修改。"
+
+#: includes/class-admin-settings.php
+msgid "Hash Length"
+msgstr "哈希长度"
+
+#: includes/class-admin-settings.php
+msgid "8 characters"
+msgstr "8 位字符"
+
+#: includes/class-admin-settings.php
+msgid "12 characters (recommended)"
+msgstr "12 位字符（推荐）"
+
+#: includes/class-admin-settings.php
+msgid "16 characters"
+msgstr "16 位字符"
+
+#: includes/class-admin-settings.php
+msgid "Longer hashes reduce collision probability. 12 characters provides an excellent balance."
+msgstr "更长的哈希值可降低冲突概率。12 位字符是性能与安全性的最佳平衡。"
+
+#: includes/class-admin-settings.php
+msgid "Character Set"
+msgstr "字符集规则"
+
+#: includes/class-admin-settings.php
+msgid "Numeric only (0-9)"
+msgstr "纯数字 (0-9)"
+
+#: includes/class-admin-settings.php
+msgid "Lowercase + Numbers (a-z, 0-9) — recommended"
+msgstr "小写字母 + 数字 (a-z, 0-9) — 推荐"
+
+#: includes/class-admin-settings.php
+msgid "Mixed case + Numbers (a-z, A-Z, 0-9)"
+msgstr "大小写混合 + 数字 (a-z, A-Z, 0-9)"
+
+#: includes/class-admin-settings.php
+msgid "Hexadecimal (0-9, a-f)"
+msgstr "十六进制 (0-9, a-f)"
+
+#: includes/class-admin-settings.php
+msgid "Example URLs:"
+msgstr "示例链接："
+
+#: includes/class-admin-settings.php
+msgid "Enabled Post Types"
+msgstr "生效的文章类型"
+
+#: includes/class-admin-settings.php
+msgid "Select which post types should use hash permalinks."
+msgstr "选择哪些文章类型使用哈希固定链接。"
+
+#: includes/class-admin-settings.php
+msgid "URL Prefix"
+msgstr "URL 前缀"
+
+#: includes/class-admin-settings.php
+msgid "e.g. post"
+msgstr "例如 post"
+
+#: includes/class-admin-settings.php
+msgid "Optional prefix prepended to the hash. Leave empty for no prefix."
+msgstr "可选前缀，将添加在哈希值前面。留空则不添加前缀。"
+
+#: includes/class-admin-settings.php
+msgid "Example: with prefix \"post\", URL becomes: %s"
+msgstr "示例：使用前缀 \"post\" 后，URL 变为：%s"
+
+#: includes/class-admin-settings.php
+msgid "URL Suffix"
+msgstr "URL 后缀"
+
+#: includes/class-admin-settings.php
+msgid "e.g. html"
+msgstr "例如 html"
+
+#: includes/class-admin-settings.php
+msgid "Optional suffix appended to the hash. Leave empty for no suffix."
+msgstr "可选后缀，将添加在哈希值后面。留空则不添加后缀。"
+
+#: includes/class-admin-settings.php
+msgid "Save Settings"
+msgstr "保存设置"
+
+#: includes/class-admin-settings.php
+msgid "Permalink Structure Recommendation"
+msgstr "固定链接结构建议"
+
+#: includes/class-admin-settings.php
+msgid "Your current permalink structure includes date or category prefixes, which will be prepended to the hash URL (e.g. site.com/2026/08/11/a7k2m9x4b1n3). For the cleanest hash permalinks, we recommend using the \"Post name\" structure."
+msgstr "您当前的固定链接结构包含日期或分类前缀，这些前缀会出现在哈希 URL 前面（例如 site.com/2026/08/11/a7k2m9x4b1n3）。为获得最简洁的哈希固定链接，我们建议使用「文章名」结构。"
+
+#: includes/class-admin-settings.php
+msgid "Current: %1$s → Recommended: %2$s"
+msgstr "当前：%1$s → 推荐：%2$s"
+
+#: includes/class-admin-settings.php
+msgid "Plain (Default)"
+msgstr "朴素（默认）"
+
+#: includes/class-admin-settings.php
+msgid "Go to Permalink Settings →"
+msgstr "前往固定链接设置 →"
+
+#: includes/class-admin-settings.php
+msgid "Upgrade to WP Hash Permalink Pro"
+msgstr "升级到 WP Hash Permalink 专业版"
+
+#: includes/class-admin-settings.php
+msgid "Unlock powerful features to take full control of your permalinks:"
+msgstr "解锁强大功能，全面掌控您的固定链接："
+
+#: includes/class-admin-settings.php
+msgid "Batch Convert — One-click hash conversion for all existing posts"
+msgstr "批量转换 — 一键将所有已有文章转换为哈希链接"
+
+#: includes/class-admin-settings.php
+msgid "Auto 301 Redirect — Seamless old-to-new URL redirection, zero SEO loss"
+msgstr "自动 301 重定向 — 无缝的新旧 URL 跳转，零 SEO 损失"
+
+#: includes/class-admin-settings.php
+msgid "Click Analytics — Track permalink performance with built-in stats"
+msgstr "点击分析 — 内置统计功能，追踪固定链接访问表现"
+
+#: includes/class-admin-settings.php
+msgid "Priority Support — Get help from our expert team within 24 hours"
+msgstr "优先支持 — 专家团队 24 小时内响应您的问题"
+
+#: includes/class-admin-settings.php
+msgid "Upgrade to Pro →"
+msgstr "升级到专业版 →"
+
+#: includes/class-admin-settings.php
+msgid "14-day money-back guarantee"
+msgstr "14 天无理由退款保证"
+
+#: includes/class-admin-settings.php
+msgid "URL Preview"
+msgstr "URL 预览"
+
+#: includes/class-admin-settings.php
+msgid "This is an example of how your new post URLs will look. The actual hash will be randomly generated."
+msgstr "这是新文章 URL 的预览效果。实际的哈希值将随机生成。"
+
+#: includes/class-hash-generator.php
+msgid "Failed to generate a unique hash after %d attempts."
+msgstr "尝试 %d 次后仍无法生成唯一的哈希值。"

@@ -567,7 +567,7 @@ class Admin_Settings {
 				</div>
 				<div class="wphp-pro-banner__action">
 					<?php
-					$upgrade_url = 'https://plugins.aiunk.com/?utm_source=wp-admin&utm_medium=pro-banner&utm_campaign=wphp-upgrade#pricing';
+					$upgrade_url = 'https://plugin.aiunk.com/?utm_source=wp-admin&utm_medium=pro-banner&utm_campaign=wphp-upgrade#pricing';
 					/**
 					 * 过滤 Pro 升级链接
 					 *

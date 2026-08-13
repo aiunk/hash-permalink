@@ -74,9 +74,6 @@ class Plugin {
 	 * 加载翻译文件并实例化所有功能模块。
 	 */
 	public function init(): void {
-		// 加载国际化翻译文件
-		$this->load_textdomain();
-
 		// 初始化哈希生成器
 		$this->hash_generator = new Hash_Generator();
 
@@ -97,18 +94,7 @@ class Plugin {
 		 *
 		 * @param Plugin $plugin 当前插件实例
 		 */
-		do_action( 'wphp_loaded', $this );
-	}
-
-	/**
-	 * 加载国际化翻译文件
-	 */
-	private function load_textdomain(): void {
-		load_plugin_textdomain(
-			'wp-hash-permalink',
-			false,
-			dirname( plugin_basename( WPHP_PLUGIN_FILE ) ) . '/languages'
-		);
+		do_action( 'hashpe_loaded', $this );
 	}
 
 	/**
@@ -127,7 +113,7 @@ class Plugin {
 			'url_suffix'    => '',
 		);
 
-		$settings = get_option( 'wphp_settings', array() );
+		$settings = get_option( 'hashpe_settings', array() );
 
 		if ( ! is_array( $settings ) ) {
 			$settings = array();

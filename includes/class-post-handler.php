@@ -66,7 +66,7 @@ class Post_Handler {
 	/**
 	 * 在文章保存后标记为已处理
 	 *
-	 * 写入 _wphp_hash_generated 元数据，防止后续编辑时再次替换 slug。
+	 * 写入 _hashpe_hash_generated 元数据，防止后续编辑时再次替换 slug。
 	 *
 	 * @param int $post_id 文章 ID
 	 */
@@ -96,7 +96,7 @@ class Post_Handler {
 			unset( $this->processed_posts[ $post_id ] );
 		}
 
-		update_post_meta( $post_id, '_wphp_hash_generated', '1' );
+		update_post_meta( $post_id, '_hashpe_hash_generated', '1' );
 	}
 
 	/**
@@ -139,7 +139,7 @@ class Post_Handler {
 		 *
 		 * @param string[] $processable_statuses 可处理的状态数组
 		 */
-		$processable_statuses = apply_filters( 'wphp_processable_statuses', $processable_statuses );
+		$processable_statuses = apply_filters( 'hashpe_processable_statuses', $processable_statuses );
 
 		if ( ! in_array( $data['post_status'], $processable_statuses, true ) ) {
 			return $data;
@@ -181,7 +181,7 @@ class Post_Handler {
 			 * @param array<string, mixed> $postarr  文章参数
 			 * @param array<string, mixed> $settings 插件设置
 			 */
-			$should_proceed = apply_filters( 'wphp_should_replace_slug', true, $data, $postarr, $settings );
+			$should_proceed = apply_filters( 'hashpe_should_replace_slug', true, $data, $postarr, $settings );
 
 			if ( false === $should_proceed ) {
 				return $data;
@@ -215,13 +215,13 @@ class Post_Handler {
 			 * @param array<string, mixed> $data      文章数据
 			 * @param array<string, mixed> $postarr   文章参数
 			 */
-			do_action( 'wphp_slug_replaced', $post_name, $data, $postarr );
+			do_action( 'hashpe_slug_replaced', $post_name, $data, $postarr );
 
 		} catch ( \RuntimeException $e ) {
 			// 哈希生成失败时不修改原始数据，让 WordPress 使用默认 slug
 			// 同时记录错误日志供调试
 			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( '[WP Hash Permalink] ' . $e->getMessage() );
+				error_log( '[Hash Permalink] ' . $e->getMessage() );
 			}
 		}
 
@@ -263,7 +263,7 @@ class Post_Handler {
 		// 检查现有 post_name 是否为空或自动生成的格式
 		// 自动生成的 slug 通常是标题的 sanitize 版本
 		// 如果已经被本插件处理过（存在 meta 标记），则不再处理
-		$already_hashed = get_post_meta( $post_id, '_wphp_hash_generated', true );
+		$already_hashed = get_post_meta( $post_id, '_hashpe_hash_generated', true );
 		if ( '1' === $already_hashed ) {
 			return false;
 		}

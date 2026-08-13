@@ -38,21 +38,21 @@ class Admin_Settings {
 	 *
 	 * @var string
 	 */
-	private const OPTION_GROUP = 'wphp_settings_group';
+	private const OPTION_GROUP = 'hashpe_settings_group';
 
 	/**
 	 * 选项名称
 	 *
 	 * @var string
 	 */
-	private const OPTION_NAME = 'wphp_settings';
+	private const OPTION_NAME = 'hashpe_settings';
 
 	/**
 	 * 页面 slug
 	 *
 	 * @var string
 	 */
-	private const PAGE_SLUG = 'wp-hash-permalink';
+	private const PAGE_SLUG = 'hash-permalink';
 
 	/**
 	 * 注册 WordPress 钩子
@@ -61,7 +61,7 @@ class Admin_Settings {
 		add_action( 'admin_menu', array( $this, 'add_settings_page' ) );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
-		add_filter( 'plugin_action_links_' . plugin_basename( WPHP_PLUGIN_FILE ), array( $this, 'add_plugin_action_links' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( HASHPE_PLUGIN_FILE ), array( $this, 'add_plugin_action_links' ) );
 		add_filter( 'plugin_row_meta', array( $this, 'add_plugin_row_meta' ), 10, 2 );
 	}
 
@@ -73,13 +73,13 @@ class Admin_Settings {
 	 * @return array
 	 */
 	public function add_plugin_row_meta( array $plugin_meta, string $plugin_file ): array {
-		if ( plugin_basename( WPHP_PLUGIN_FILE ) === $plugin_file ) {
+		if ( plugin_basename( HASHPE_PLUGIN_FILE ) === $plugin_file ) {
 			$details_link = sprintf(
 				'<a href="%s" class="thickbox open-plugin-details-modal" aria-label="%s" data-title="%s">%s</a>',
-				esc_url( network_admin_url( 'plugin-install.php?tab=plugin-information&plugin=wp-hash-permalink&TB_iframe=true&width=772&height=935' ) ),
-				esc_attr__( 'More information about WP Hash Permalink', 'wp-hash-permalink' ),
-				esc_attr__( 'WP Hash Permalink', 'wp-hash-permalink' ),
-				esc_html__( 'View details', 'wp-hash-permalink' )
+				esc_url( network_admin_url( 'plugin-install.php?tab=plugin-information&plugin=hash-permalink&TB_iframe=true&width=772&height=935' ) ),
+				esc_attr__( 'More information about Hash Permalink', 'hash-permalink' ),
+				esc_attr__( 'Hash Permalink', 'hash-permalink' ),
+				esc_html__( 'View details', 'hash-permalink' )
 			);
 			$plugin_meta[] = $details_link;
 		}
@@ -94,7 +94,7 @@ class Admin_Settings {
 	 */
 	public function add_plugin_action_links( array $links ): array {
 		$settings_url  = admin_url( 'options-general.php?page=' . self::PAGE_SLUG );
-		$settings_link = sprintf( '<a href="%s">%s</a>', esc_url( $settings_url ), esc_html__( 'Settings', 'wp-hash-permalink' ) );
+		$settings_link = sprintf( '<a href="%s">%s</a>', esc_url( $settings_url ), esc_html__( 'Settings', 'hash-permalink' ) );
 		array_unshift( $links, $settings_link );
 		return $links;
 	}
@@ -104,8 +104,8 @@ class Admin_Settings {
 	 */
 	public function add_settings_page(): void {
 		$this->page_hook = add_options_page(
-			__( 'WP Hash Permalink Settings', 'wp-hash-permalink' ),
-			__( 'WP Hash Permalink', 'wp-hash-permalink' ),
+			__( 'Hash Permalink Settings', 'hash-permalink' ),
+			__( 'Hash Permalink', 'hash-permalink' ),
 			'manage_options',
 			self::PAGE_SLUG,
 			array( $this, 'render_settings_page' )
@@ -123,10 +123,10 @@ class Admin_Settings {
 		}
 
 		wp_enqueue_style(
-			'wphp-admin',
-			WPHP_PLUGIN_URL . 'assets/css/admin.css',
+			'hashpe-admin',
+			HASHPE_PLUGIN_URL . 'assets/css/admin.css',
 			array(),
-			WPHP_VERSION
+			HASHPE_VERSION
 		);
 	}
 
@@ -153,55 +153,55 @@ class Admin_Settings {
 
 		// ── 主设置区块 ──
 		add_settings_section(
-			'wphp_main_section',
-			__( 'Hash Generation Settings', 'wp-hash-permalink' ),
+			'hashpe_main_section',
+			__( 'Hash Generation Settings', 'hash-permalink' ),
 			array( $this, 'render_section_description' ),
 			self::PAGE_SLUG
 		);
 
 		// 哈希长度
 		add_settings_field(
-			'wphp_hash_length',
-			__( 'Hash Length', 'wp-hash-permalink' ),
+			'hashpe_hash_length',
+			__( 'Hash Length', 'hash-permalink' ),
 			array( $this, 'render_hash_length_field' ),
 			self::PAGE_SLUG,
-			'wphp_main_section'
+			'hashpe_main_section'
 		);
 
 		// 字符集规则
 		add_settings_field(
-			'wphp_charset',
-			__( 'Character Set', 'wp-hash-permalink' ),
+			'hashpe_charset',
+			__( 'Character Set', 'hash-permalink' ),
 			array( $this, 'render_charset_field' ),
 			self::PAGE_SLUG,
-			'wphp_main_section'
+			'hashpe_main_section'
 		);
 
 		// 生效范围
 		add_settings_field(
-			'wphp_post_types',
-			__( 'Enabled Post Types', 'wp-hash-permalink' ),
+			'hashpe_post_types',
+			__( 'Enabled Post Types', 'hash-permalink' ),
 			array( $this, 'render_post_types_field' ),
 			self::PAGE_SLUG,
-			'wphp_main_section'
+			'hashpe_main_section'
 		);
 
 		// URL 前缀
 		add_settings_field(
-			'wphp_url_prefix',
-			__( 'URL Prefix', 'wp-hash-permalink' ),
+			'hashpe_url_prefix',
+			__( 'URL Prefix', 'hash-permalink' ),
 			array( $this, 'render_url_prefix_field' ),
 			self::PAGE_SLUG,
-			'wphp_main_section'
+			'hashpe_main_section'
 		);
 
 		// URL 后缀
 		add_settings_field(
-			'wphp_url_suffix',
-			__( 'URL Suffix', 'wp-hash-permalink' ),
+			'hashpe_url_suffix',
+			__( 'URL Suffix', 'hash-permalink' ),
 			array( $this, 'render_url_suffix_field' ),
 			self::PAGE_SLUG,
-			'wphp_main_section'
+			'hashpe_main_section'
 		);
 	}
 
@@ -209,7 +209,7 @@ class Admin_Settings {
 	 * 渲染设置区块描述
 	 */
 	public function render_section_description(): void {
-		echo '<p>' . esc_html__( 'Configure how hash permalinks are generated for new posts. Existing post URLs will never be modified.', 'wp-hash-permalink' ) . '</p>';
+		echo '<p>' . esc_html__( 'Configure how hash permalinks are generated for new posts. Existing post URLs will never be modified.', 'hash-permalink' ) . '</p>';
 	}
 
 	/**
@@ -219,12 +219,12 @@ class Admin_Settings {
 		$settings = Plugin::get_settings();
 		$current  = absint( $settings['hash_length'] );
 		$options  = array(
-			8  => __( '8 characters', 'wp-hash-permalink' ),
-			12 => __( '12 characters (recommended)', 'wp-hash-permalink' ),
-			16 => __( '16 characters', 'wp-hash-permalink' ),
+			8  => __( '8 characters', 'hash-permalink' ),
+			12 => __( '12 characters (recommended)', 'hash-permalink' ),
+			16 => __( '16 characters', 'hash-permalink' ),
 		);
 
-		echo '<select id="wphp_hash_length" name="' . esc_attr( self::OPTION_NAME ) . '[hash_length]">';
+		echo '<select id="hashpe_hash_length" name="' . esc_attr( self::OPTION_NAME ) . '[hash_length]">';
 		foreach ( $options as $value => $label ) {
 			printf(
 				'<option value="%d" %s>%s</option>',
@@ -234,7 +234,7 @@ class Admin_Settings {
 			);
 		}
 		echo '</select>';
-		echo '<p class="description">' . esc_html__( 'Longer hashes reduce collision probability. 12 characters provides an excellent balance.', 'wp-hash-permalink' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Longer hashes reduce collision probability. 12 characters provides an excellent balance.', 'hash-permalink' ) . '</p>';
 	}
 
 	/**
@@ -244,10 +244,10 @@ class Admin_Settings {
 		$settings = Plugin::get_settings();
 		$current  = sanitize_key( $settings['charset'] );
 		$options  = array(
-			'numeric'            => __( 'Numeric only (0-9)', 'wp-hash-permalink' ),
-			'alphanumeric_lower' => __( 'Lowercase + Numbers (a-z, 0-9) — recommended', 'wp-hash-permalink' ),
-			'alphanumeric_mixed' => __( 'Mixed case + Numbers (a-z, A-Z, 0-9)', 'wp-hash-permalink' ),
-			'hexadecimal'        => __( 'Hexadecimal (0-9, a-f)', 'wp-hash-permalink' ),
+			'numeric'            => __( 'Numeric only (0-9)', 'hash-permalink' ),
+			'alphanumeric_lower' => __( 'Lowercase + Numbers (a-z, 0-9) — recommended', 'hash-permalink' ),
+			'alphanumeric_mixed' => __( 'Mixed case + Numbers (a-z, A-Z, 0-9)', 'hash-permalink' ),
+			'hexadecimal'        => __( 'Hexadecimal (0-9, a-f)', 'hash-permalink' ),
 		);
 
 		echo '<fieldset>';
@@ -264,7 +264,7 @@ class Admin_Settings {
 
 		// 示例预览
 		echo '<p class="description">';
-		echo esc_html__( 'Example URLs:', 'wp-hash-permalink' ) . '<br>';
+		echo esc_html__( 'Example URLs:', 'hash-permalink' ) . '<br>';
 		echo '<code>numeric: /839201748362</code><br>';
 		echo '<code>alphanumeric_lower: /a7k2m9x4b1n3</code><br>';
 		echo '<code>alphanumeric_mixed: /aB7k2M9x4b1N</code><br>';
@@ -303,14 +303,14 @@ class Admin_Settings {
 			);
 		}
 		echo '</fieldset>';
-		echo '<p class="description">' . esc_html__( 'Select which post types should use hash permalinks.', 'wp-hash-permalink' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Select which post types should use hash permalinks.', 'hash-permalink' ) . '</p>';
 
 		// Pro 版功能提示（Pro 激活后可通过 filter 隐藏）
-		$show_cpt_hint = apply_filters( 'wphp_show_cpt_pro_hint', true );
+		$show_cpt_hint = apply_filters( 'hashpe_show_cpt_pro_hint', true );
 		if ( $show_cpt_hint ) {
 			printf(
 				'<p class="description" style="margin-top:8px;color:#ff9800;"><span class="dashicons dashicons-star-filled" style="font-size:14px;width:14px;height:14px;vertical-align:middle;margin-right:2px;"></span>%s</p>',
-				esc_html__( 'Pro: Batch convert existing posts + auto 301 redirects to protect your SEO.', 'wp-hash-permalink' )
+				esc_html__( 'Pro: Batch convert existing posts + auto 301 redirects to protect your SEO.', 'hash-permalink' )
 			);
 		}
 	}
@@ -323,16 +323,16 @@ class Admin_Settings {
 		$value    = $settings['url_prefix'];
 
 		printf(
-			'<input type="text" id="wphp_url_prefix" name="%s[url_prefix]" value="%s" class="regular-text" placeholder="%s" />',
+			'<input type="text" id="hashpe_url_prefix" name="%s[url_prefix]" value="%s" class="regular-text" placeholder="%s" />',
 			esc_attr( self::OPTION_NAME ),
 			esc_attr( $value ),
-			esc_attr__( 'e.g. post', 'wp-hash-permalink' )
+			esc_attr__( 'e.g. post', 'hash-permalink' )
 		);
-		echo '<p class="description">' . esc_html__( 'Optional prefix prepended to the hash. Leave empty for no prefix.', 'wp-hash-permalink' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Optional prefix prepended to the hash. Leave empty for no prefix.', 'hash-permalink' ) . '</p>';
 		echo '<p class="description">';
 		printf(
 			/* translators: %s: example URL */
-			esc_html__( 'Example: with prefix "post", URL becomes: %s', 'wp-hash-permalink' ),
+			esc_html__( 'Example: with prefix "post", URL becomes: %s', 'hash-permalink' ),
 			'<code>site.com/post-a7k2m9x4b1n3</code>'
 		);
 		echo '</p>';
@@ -346,12 +346,12 @@ class Admin_Settings {
 		$value    = $settings['url_suffix'];
 
 		printf(
-			'<input type="text" id="wphp_url_suffix" name="%s[url_suffix]" value="%s" class="regular-text" placeholder="%s" />',
+			'<input type="text" id="hashpe_url_suffix" name="%s[url_suffix]" value="%s" class="regular-text" placeholder="%s" />',
 			esc_attr( self::OPTION_NAME ),
 			esc_attr( $value ),
-			esc_attr__( 'e.g. html', 'wp-hash-permalink' )
+			esc_attr__( 'e.g. html', 'hash-permalink' )
 		);
-		echo '<p class="description">' . esc_html__( 'Optional suffix appended to the hash. Leave empty for no suffix.', 'wp-hash-permalink' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Optional suffix appended to the hash. Leave empty for no suffix.', 'hash-permalink' ) . '</p>';
 	}
 
 	/**
@@ -399,7 +399,7 @@ class Admin_Settings {
 		 * @param array<string, mixed> $sanitized 清洗后的数据
 		 * @param array<string, mixed> $input     原始提交数据
 		 */
-		$sanitized = apply_filters( 'wphp_sanitize_settings', $sanitized, $input );
+		$sanitized = apply_filters( 'hashpe_sanitize_settings', $sanitized, $input );
 
 		return $sanitized;
 	}
@@ -416,7 +416,7 @@ class Admin_Settings {
 		}
 
 		?>
-		<div class="wrap wphp-settings-wrap">
+		<div class="wrap hashpe-settings-wrap">
 			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
 
 			<?php
@@ -438,7 +438,7 @@ class Admin_Settings {
 				do_settings_sections( self::PAGE_SLUG );
 
 				// 提交按钮
-				submit_button( __( 'Save Settings', 'wp-hash-permalink' ) );
+				submit_button( __( 'Save Settings', 'hash-permalink' ) );
 				?>
 			</form>
 
@@ -452,7 +452,7 @@ class Admin_Settings {
 			 * 专业版插件通过此钩子在设置页面底部注入
 			 * License 选项卡、批量转换界面、重定向统计等。
 			 */
-			do_action( 'wphp_after_settings_form' );
+			do_action( 'hashpe_after_settings_form' );
 			?>
 		</div>
 		<?php
@@ -484,17 +484,17 @@ class Admin_Settings {
 		$permalink_settings_url = admin_url( 'options-permalink.php' );
 
 		?>
-		<div class="wphp-permalink-notice">
-			<div class="wphp-permalink-notice__icon">
+		<div class="hashpe-permalink-notice">
+			<div class="hashpe-permalink-notice__icon">
 				<span class="dashicons dashicons-warning"></span>
 			</div>
-			<div class="wphp-permalink-notice__content">
-				<strong><?php esc_html_e( 'Permalink Structure Recommendation', 'wp-hash-permalink' ); ?></strong>
+			<div class="hashpe-permalink-notice__content">
+				<strong><?php esc_html_e( 'Permalink Structure Recommendation', 'hash-permalink' ); ?></strong>
 				<p>
 					<?php
 					esc_html_e(
 						'Your current permalink structure includes date or category prefixes, which will be prepended to the hash URL (e.g. site.com/2026/08/11/a7k2m9x4b1n3). For the cleanest hash permalinks, we recommend using the "Post name" structure.',
-						'wp-hash-permalink'
+						'hash-permalink'
 					);
 					?>
 				</p>
@@ -502,16 +502,16 @@ class Admin_Settings {
 					<?php
 					printf(
 						/* translators: 1: current structure, 2: recommended structure */
-						esc_html__( 'Current: %1$s → Recommended: %2$s', 'wp-hash-permalink' ),
-						'<code>' . esc_html( $permalink_structure ?: __( 'Plain (Default)', 'wp-hash-permalink' ) ) . '</code>',
+						esc_html__( 'Current: %1$s → Recommended: %2$s', 'hash-permalink' ),
+						'<code>' . esc_html( $permalink_structure ?: __( 'Plain (Default)', 'hash-permalink' ) ) . '</code>',
 						'<code>/%postname%/</code>'
 					);
 					?>
 				</p>
 			</div>
-			<div class="wphp-permalink-notice__action">
+			<div class="hashpe-permalink-notice__action">
 				<a href="<?php echo esc_url( $permalink_settings_url ); ?>" class="button button-secondary">
-					<?php esc_html_e( 'Go to Permalink Settings →', 'wp-hash-permalink' ); ?>
+					<?php esc_html_e( 'Go to Permalink Settings →', 'hash-permalink' ); ?>
 				</a>
 			</div>
 		</div>
@@ -531,43 +531,43 @@ class Admin_Settings {
 		 *
 		 * @param bool $show 是否显示
 		 */
-		$show_banner = apply_filters( 'wphp_show_pro_banner', true );
+		$show_banner = apply_filters( 'hashpe_show_pro_banner', true );
 
 		if ( ! $show_banner ) {
 			return;
 		}
 
 		?>
-		<div class="wphp-pro-banner">
-			<div class="wphp-pro-banner__content">
-				<div class="wphp-pro-banner__icon">
+		<div class="hashpe-pro-banner">
+			<div class="hashpe-pro-banner__content">
+				<div class="hashpe-pro-banner__icon">
 					<span class="dashicons dashicons-star-filled"></span>
 				</div>
-				<div class="wphp-pro-banner__text">
-					<h3><?php esc_html_e( 'Upgrade to WP Hash Permalink Pro', 'wp-hash-permalink' ); ?></h3>
-					<p><?php esc_html_e( 'Unlock powerful features to take full control of your permalinks:', 'wp-hash-permalink' ); ?></p>
+				<div class="hashpe-pro-banner__text">
+					<h3><?php esc_html_e( 'Upgrade to Hash Permalink Pro', 'hash-permalink' ); ?></h3>
+					<p><?php esc_html_e( 'Unlock powerful features to take full control of your permalinks:', 'hash-permalink' ); ?></p>
 					<ul>
 						<li>
 							<span class="dashicons dashicons-yes-alt"></span>
-							<?php esc_html_e( 'Batch Convert — One-click hash conversion for all existing posts', 'wp-hash-permalink' ); ?>
+							<?php esc_html_e( 'Batch Convert — One-click hash conversion for all existing posts', 'hash-permalink' ); ?>
 						</li>
 						<li>
 							<span class="dashicons dashicons-yes-alt"></span>
-							<?php esc_html_e( 'Auto 301 Redirect — Seamless old-to-new URL redirection, zero SEO loss', 'wp-hash-permalink' ); ?>
+							<?php esc_html_e( 'Auto 301 Redirect — Seamless old-to-new URL redirection, zero SEO loss', 'hash-permalink' ); ?>
 						</li>
 						<li>
 							<span class="dashicons dashicons-yes-alt"></span>
-							<?php esc_html_e( 'Click Analytics — Track permalink performance with built-in stats', 'wp-hash-permalink' ); ?>
+							<?php esc_html_e( 'Click Analytics — Track permalink performance with built-in stats', 'hash-permalink' ); ?>
 						</li>
 						<li>
 							<span class="dashicons dashicons-yes-alt"></span>
-							<?php esc_html_e( 'Priority Support — Get help from our expert team within 24 hours', 'wp-hash-permalink' ); ?>
+							<?php esc_html_e( 'Priority Support — Get help from our expert team within 24 hours', 'hash-permalink' ); ?>
 						</li>
 					</ul>
 				</div>
-				<div class="wphp-pro-banner__action">
+				<div class="hashpe-pro-banner__action">
 					<?php
-					$upgrade_url = 'https://plugin.aiunk.com/?utm_source=wp-admin&utm_medium=pro-banner&utm_campaign=wphp-upgrade#pricing';
+					$upgrade_url = 'https://plugin.aiunk.com/?utm_source=wp-admin&utm_medium=pro-banner&utm_campaign=hashpe-upgrade#pricing';
 					/**
 					 * 过滤 Pro 升级链接
 					 *
@@ -575,13 +575,13 @@ class Admin_Settings {
 					 *
 					 * @param string $upgrade_url 默认升级链接
 					 */
-					$upgrade_url = apply_filters( 'wphp_pro_upgrade_url', $upgrade_url );
+					$upgrade_url = apply_filters( 'hashpe_pro_upgrade_url', $upgrade_url );
 					?>
 					<a href="<?php echo esc_url( $upgrade_url ); ?>" class="button button-primary button-hero" target="_blank" rel="noopener noreferrer">
-						<?php esc_html_e( 'Upgrade to Pro →', 'wp-hash-permalink' ); ?>
+						<?php esc_html_e( 'Upgrade to Pro →', 'hash-permalink' ); ?>
 					</a>
-					<p class="wphp-pro-banner__guarantee">
-						<?php esc_html_e( '14-day money-back guarantee', 'wp-hash-permalink' ); ?>
+					<p class="hashpe-pro-banner__guarantee">
+						<?php esc_html_e( '14-day money-back guarantee', 'hash-permalink' ); ?>
 					</p>
 				</div>
 			</div>
@@ -624,13 +624,13 @@ class Admin_Settings {
 		$site_url = home_url( '/' );
 
 		?>
-		<div class="wphp-preview-section">
-			<h3><?php esc_html_e( 'URL Preview', 'wp-hash-permalink' ); ?></h3>
-			<div class="wphp-preview-url">
+		<div class="hashpe-preview-section">
+			<h3><?php esc_html_e( 'URL Preview', 'hash-permalink' ); ?></h3>
+			<div class="hashpe-preview-url">
 				<code><?php echo esc_url( $site_url ) . esc_html( $preview_slug ); ?></code>
 			</div>
 			<p class="description">
-				<?php esc_html_e( 'This is an example of how your new post URLs will look. The actual hash will be randomly generated.', 'wp-hash-permalink' ); ?>
+				<?php esc_html_e( 'This is an example of how your new post URLs will look. The actual hash will be randomly generated.', 'hash-permalink' ); ?>
 			</p>
 		</div>
 		<?php

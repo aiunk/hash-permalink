@@ -1,16 +1,15 @@
 <?php
 /**
- * Plugin Name:       WP Hash Permalink
- * Plugin URI:        https://wordpress.org/plugins/wp-hash-permalink/
+ * Plugin Name:       Hash Permalink
  * Description:       Automatically generate random hash-based short permalinks for new posts.
  * Version:           1.0.0
  * Requires at least: 6.0
  * Requires PHP:      8.0
  * Author:            aiunk
- * Author URI:        https://wordpress.org/plugins/wp-hash-permalink/
+ * Author URI:        https://plugin.aiunk.com/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       wp-hash-permalink
+ * Text Domain:       hash-permalink
  * Domain Path:       /languages
  */
 
@@ -22,22 +21,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * 插件版本号常量
  */
-define( 'WPHP_VERSION', '1.0.0' );
+define( 'HASHPE_VERSION', '1.0.0' );
 
 /**
  * 插件主文件路径常量
  */
-define( 'WPHP_PLUGIN_FILE', __FILE__ );
+define( 'HASHPE_PLUGIN_FILE', __FILE__ );
 
 /**
  * 插件目录路径常量
  */
-define( 'WPHP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+define( 'HASHPE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
 /**
  * 插件 URL 路径常量
  */
-define( 'WPHP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+define( 'HASHPE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
 /**
  * 简易自动加载器
@@ -56,7 +55,7 @@ spl_autoload_register(
 		// 移除命名空间前缀，转换类名为文件名
 		$relative_class = substr( $class_name, strlen( $namespace ) );
 		$file_name      = 'class-' . str_replace( '_', '-', strtolower( $relative_class ) ) . '.php';
-		$file_path      = WPHP_PLUGIN_DIR . 'includes/' . $file_name;
+		$file_path      = HASHPE_PLUGIN_DIR . 'includes/' . $file_name;
 
 		if ( file_exists( $file_path ) ) {
 			require_once $file_path;

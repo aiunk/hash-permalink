@@ -2,6 +2,6 @@
     "core": null,
     "plugins": [
         ".",
-        "../wp-hash-permalink-pro"
+        "../hash-permalink-pro"
     ]
 }

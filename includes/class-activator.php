@@ -29,7 +29,7 @@ class Activator {
 	 */
 	public static function activate(): void {
 		// 仅在首次激活时写入默认设置，避免覆盖用户已修改的配置
-		if ( false === get_option( 'wphp_settings' ) ) {
+		if ( false === get_option( 'hashpe_settings' ) ) {
 			$defaults = array(
 				'hash_length' => 12,
 				'charset'     => 'alphanumeric_lower',
@@ -38,7 +38,7 @@ class Activator {
 				'url_suffix'  => '',
 			);
 
-			add_option( 'wphp_settings', $defaults );
+			add_option( 'hashpe_settings', $defaults );
 		}
 
 		// 刷新重写规则，确保固定链接结构生效

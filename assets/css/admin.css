@@ -1,5 +1,5 @@
 /**
- * WP Hash Permalink - 后台设置页面样式
+ * Hash Permalink - 后台设置页面样式
  *
  * 仅在插件设置页面加载，不影响其他后台页面。
  *
@@ -7,7 +7,7 @@
  */
 
 /* ── 固定链接结构兼容性提示 ── */
-.wphp-permalink-notice {
+.hashpe-permalink-notice {
 	display: flex;
 	align-items: flex-start;
 	gap: 16px;
@@ -19,7 +19,7 @@
 	border-radius: 6px;
 }
 
-.wphp-permalink-notice__icon .dashicons {
+.hashpe-permalink-notice__icon .dashicons {
 	color: #e65100;
 	font-size: 22px;
 	width: 22px;
@@ -27,25 +27,25 @@
 	margin-top: 2px;
 }
 
-.wphp-permalink-notice__content {
+.hashpe-permalink-notice__content {
 	flex: 1;
 }
 
-.wphp-permalink-notice__content strong {
+.hashpe-permalink-notice__content strong {
 	display: block;
 	margin-bottom: 6px;
 	color: #e65100;
 	font-size: 14px;
 }
 
-.wphp-permalink-notice__content p {
+.hashpe-permalink-notice__content p {
 	margin: 4px 0;
 	color: #5d4037;
 	font-size: 13px;
 	line-height: 1.5;
 }
 
-.wphp-permalink-notice__content code {
+.hashpe-permalink-notice__content code {
 	background: rgba(255, 152, 0, 0.12);
 	padding: 2px 6px;
 	border-radius: 3px;
@@ -53,17 +53,17 @@
 	color: #bf360c;
 }
 
-.wphp-permalink-notice__action {
+.hashpe-permalink-notice__action {
 	flex-shrink: 0;
 	padding-top: 4px;
 }
 
-.wphp-permalink-notice__action .button {
+.hashpe-permalink-notice__action .button {
 	white-space: nowrap;
 }
 
 /* ── Pro 升级引导横幅 ── */
-.wphp-pro-banner {
+.hashpe-pro-banner {
 	margin: 20px 0;
 	border-radius: 8px;
 	overflow: hidden;
@@ -71,7 +71,7 @@
 	box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
 }
 
-.wphp-pro-banner__content {
+.hashpe-pro-banner__content {
 	display: flex;
 	align-items: flex-start;
 	gap: 24px;
@@ -79,7 +79,7 @@
 	color: #fff;
 }
 
-.wphp-pro-banner__icon {
+.hashpe-pro-banner__icon {
 	flex-shrink: 0;
 	width: 48px;
 	height: 48px;
@@ -90,37 +90,37 @@
 	border-radius: 12px;
 }
 
-.wphp-pro-banner__icon .dashicons {
+.hashpe-pro-banner__icon .dashicons {
 	font-size: 28px;
 	width: 28px;
 	height: 28px;
 	color: #ffd700;
 }
 
-.wphp-pro-banner__text {
+.hashpe-pro-banner__text {
 	flex: 1;
 }
 
-.wphp-pro-banner__text h3 {
+.hashpe-pro-banner__text h3 {
 	margin: 0 0 8px;
 	color: #fff;
 	font-size: 18px;
 	font-weight: 600;
 }
 
-.wphp-pro-banner__text p {
+.hashpe-pro-banner__text p {
 	margin: 0 0 12px;
 	color: rgba(255, 255, 255, 0.9);
 	font-size: 14px;
 }
 
-.wphp-pro-banner__text ul {
+.hashpe-pro-banner__text ul {
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
-.wphp-pro-banner__text ul li {
+.hashpe-pro-banner__text ul li {
 	display: flex;
 	align-items: center;
 	gap: 6px;
@@ -129,14 +129,14 @@
 	color: rgba(255, 255, 255, 0.95);
 }
 
-.wphp-pro-banner__text ul li .dashicons {
+.hashpe-pro-banner__text ul li .dashicons {
 	font-size: 16px;
 	width: 16px;
 	height: 16px;
 	color: #7dffb3;
 }
 
-.wphp-pro-banner__action {
+.hashpe-pro-banner__action {
 	flex-shrink: 0;
 	display: flex;
 	flex-direction: column;
@@ -145,7 +145,7 @@
 	padding-top: 8px;
 }
 
-.wphp-pro-banner__action .button-hero {
+.hashpe-pro-banner__action .button-hero {
 	background: #fff !important;
 	color: #764ba2 !important;
 	border: none !important;
@@ -159,29 +159,29 @@
 	white-space: nowrap;
 }
 
-.wphp-pro-banner__action .button-hero:hover {
+.hashpe-pro-banner__action .button-hero:hover {
 	transform: translateY(-1px);
 	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
 }
 
-.wphp-pro-banner__guarantee {
+.hashpe-pro-banner__guarantee {
 	margin: 0;
 	font-size: 11px;
 	color: rgba(255, 255, 255, 0.7);
 }
 
 /* ── 设置页面整体布局 ── */
-.wphp-settings-wrap .form-table th {
+.hashpe-settings-wrap .form-table th {
 	width: 200px;
 	padding: 20px 10px 20px 0;
 	font-weight: 600;
 }
 
-.wphp-settings-wrap .form-table td {
+.hashpe-settings-wrap .form-table td {
 	padding: 15px 10px;
 }
 
-.wphp-settings-wrap .form-table td fieldset label {
+.hashpe-settings-wrap .form-table td fieldset label {
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
@@ -189,12 +189,12 @@
 	line-height: 2;
 }
 
-.wphp-settings-wrap .form-table td .description {
+.hashpe-settings-wrap .form-table td .description {
 	margin-top: 8px;
 	color: #646970;
 }
 
-.wphp-settings-wrap .form-table td .description code {
+.hashpe-settings-wrap .form-table td .description code {
 	background: #f0f0f1;
 	padding: 2px 6px;
 	border-radius: 3px;
@@ -202,7 +202,7 @@
 }
 
 /* ── URL 预览区块 ── */
-.wphp-preview-section {
+.hashpe-preview-section {
 	margin-top: 30px;
 	padding: 20px 24px;
 	background: #f6f7f7;
@@ -210,20 +210,20 @@
 	border-radius: 6px;
 }
 
-.wphp-preview-section h3 {
+.hashpe-preview-section h3 {
 	margin: 0 0 12px;
 	font-size: 15px;
 	color: #1d2327;
 }
 
-.wphp-preview-url {
+.hashpe-preview-url {
 	padding: 12px 16px;
 	background: #fff;
 	border: 1px solid #dcdcde;
 	border-radius: 4px;
 }
 
-.wphp-preview-url code {
+.hashpe-preview-url code {
 	font-size: 14px;
 	color: #2271b1;
 	background: none;
@@ -231,7 +231,7 @@
 	word-break: break-all;
 }
 
-.wphp-preview-section > .description {
+.hashpe-preview-section > .description {
 	margin-top: 10px;
 	color: #646970;
 	font-style: italic;
@@ -239,17 +239,17 @@
 
 /* ── 响应式适配 ── */
 @media screen and (max-width: 782px) {
-	.wphp-pro-banner__content {
+	.hashpe-pro-banner__content {
 		flex-direction: column;
 		padding: 20px;
 	}
 
-	.wphp-pro-banner__action {
+	.hashpe-pro-banner__action {
 		align-self: stretch;
 		padding-top: 0;
 	}
 
-	.wphp-pro-banner__action .button-hero {
+	.hashpe-pro-banner__action .button-hero {
 		width: 100%;
 		text-align: center;
 	}

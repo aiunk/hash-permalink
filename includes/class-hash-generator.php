@@ -57,7 +57,7 @@ class Hash_Generator {
 		 * @param array{length: int, charset_type: string} $params 生成参数
 		 */
 		$params = apply_filters(
-			'wphp_before_generate_hash',
+			'hashpe_before_generate_hash',
 			array(
 				'length'       => $length,
 				'charset_type' => $charset_type,
@@ -86,7 +86,7 @@ class Hash_Generator {
 		 * @param int    $length       哈希长度
 		 * @param string $charset_type 字符集类型
 		 */
-		$hash = apply_filters( 'wphp_generated_hash', $hash, $length, $charset_type );
+		$hash = apply_filters( 'hashpe_generated_hash', $hash, $length, $charset_type );
 
 		return $hash;
 	}
@@ -157,7 +157,7 @@ class Hash_Generator {
 				 * @param string $charset_type 字符集类型
 				 * @param int    $attempt      实际尝试次数（从 0 开始）
 				 */
-				do_action( 'wphp_hash_generated', $post_name, $hash, $length, $charset_type, $attempt );
+				do_action( 'hashpe_hash_generated', $post_name, $hash, $length, $charset_type, $attempt );
 
 				return $post_name;
 			}
@@ -168,7 +168,7 @@ class Hash_Generator {
 		throw new \RuntimeException(
 			sprintf(
 				/* translators: %d: maximum retry attempts */
-				esc_html__( 'Failed to generate a unique hash after %d attempts.', 'wp-hash-permalink' ),
+				esc_html__( 'Failed to generate a unique hash after %d attempts.', 'hash-permalink' ),
 				$max_retries
 			)
 		);
